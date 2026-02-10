@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InstaSecure — Instagram Security Demo</title>
+  <meta name="description" content="A fictional educational website about Instagram account security best practices." />
+  <style>
+    :root{
+  --bg:#0a0a10;
+  --panel:#12121a;
+  --panel2:#0f0f16;
+  --text:#ffffff;
+  --muted:#b9b9c7;
+
+  --brand:#833AB4;
+  --brand2:#FD1D1D;
+  --brand3:#FCAF45;
+
+  --good:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+
+  --border:rgba(255,255,255,.10);
+  --shadow: 0 16px 40px rgba(0,0,0,.55);
+  --radius:22px;
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+
+          }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(1000px 700px at 85% 25%, rgba(34,211,238,.22), transparent 55%),
+        radial-gradient(900px 700px at 60% 85%, rgba(245,158,11,.14), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.65);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 24px; max-width:1100px; margin:0 auto;
+    }
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .logo-badge{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      display:grid;place-items:center; box-shadow:0 10px 24px rgba(124,92,255,.25);
+      font-family:var(--mono);
+    }
+    .nav a{opacity:.92;text-decoration:none}
+    .nav-links{display:flex; gap:14px; flex-wrap:wrap}
+    .nav-links a{
+      padding:8px 10px;border-radius:12px;border:1px solid transparent;
+    }
+    .nav-links a:hover{border-color:var(--border); background:rgba(255,255,255,.04)}
+    .btn{
+  border: none;
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: .2s ease;
+}
+.btn:hover{
+  background: rgba(255,255,255,.15);
+  transform: translateY(-1px);
+}
+
+
+
+
+
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10)}
+    .btn.primary{
+      border-color:rgba(124,92,255,.55);
+      background:linear-gradient(135deg, rgba(124,92,255,.95), rgba(34,211,238,.85));
+      color:#061023;
+      box-shadow:0 16px 34px rgba(124,92,255,.22);
+    }
+    .btn.primary:hover{transform:translateY(-2px)}
+    .hero{
+      padding:34px 0 10px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:20px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .nav{padding:14px 16px}
+      .container{padding:18px}
+    }
+    .card{
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  background: rgba(18,18,26,.85);
+  box-shadow: 0 20px 50px rgba(0,0,0,.6);
+}
+
+
+
+
+
+
+    .hero-main{padding:26px}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:6px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--good); box-shadow:0 0 0 6px rgba(34,197,94,.12)}
+    h1{margin:14px 0 10px;font-size:44px;line-height:1.05}
+    p{margin:0 0 14px;color:var(--muted);font-size:16px}
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .fineprint{margin-top:14px;font-size:13px;color:rgba(233,238,255,.65)}
+    .hero-side{padding:18px}
+    .side-title{font-weight:800; margin:4px 0 10px}
+    .stat{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:12px 12px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:rgba(15,23,48,.55);
+      margin:10px 0;
+    }
+    .pill{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:rgba(233,238,255,.8);
+    }
+    main{padding:12px 0 50px}
+    section{margin-top:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+    .tile{padding:16px}
+    .tile h3{margin:0 0 6px}
+    .tile p{margin:0;color:var(--muted);font-size:14px}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:rgba(233,238,255,.85);
+      margin-bottom:10px;
+    }
+    .tag i{width:10px;height:10px;border-radius:50%;display:inline-block}
+    .good i{background:var(--good)}
+    .warn i{background:var(--warn)}
+    .bad i{background:var(--bad)}
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .split{grid-template-columns:1fr} }
+    .panel{padding:18px}
+    .panel h2{margin:0 0 8px}
+    .panel ul{margin:8px 0 0 18px;color:var(--muted)}
+    .panel li{margin:6px 0}
+    .hr{height:1px;background:var(--border);margin:14px 0}
+    .form-row{display:flex; gap:10px; flex-wrap:wrap}
+    .field{
+      flex:1;
+      min-width:200px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+    }
+    .field::placeholder{color:rgba(233,238,255,.45)}
+    .results{
+      margin-top:12px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(15,23,48,.55);
+      display:none;
+    }
+    .score{
+      display:flex; justify-content:space-between; align-items:center;
+      gap:10px; flex-wrap:wrap;
+    }
+    .meter{
+      margin-top:10px;
+      height:10px; border-radius:999px;
+      background:rgba(255,255,255,.10);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .meter > div{height:100%; width:0%; background:linear-gradient(90deg, var(--bad), var(--warn), var(--good))}
+    footer{
+      border-top:1px solid var(--border);
+      padding:18px 0;
+      color:rgba(233,238,255,.65);
+    }
+    .modal-backdrop{
+      position:fixed; inset:0; display:none; place-items:center;
+      background: rgba(0,0,0,.55);
+      z-index:999;
+      padding:18px;
+    }
+    .modal{
+      width:min(640px, 100%);
+      border-radius:22px;
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(17,26,51,.98), rgba(15,23,48,.98));
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+    .modal header{
+      position:unset;
+      background:transparent;
+      border-bottom:1px solid var(--border);
+      padding:14px 16px;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .modal .body{padding:16px}
+    .scanline{
+      font-family:var(--mono);
+      font-size:12px;
+      color:rgba(233,238,255,.72);
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      padding:10px 12px;
+      border-radius:14px;
+      margin-top:10px;
+      height:140px;
+      overflow:auto;
+      white-space:pre-wrap;
+    }
+    .tiny{font-size:12px;color:rgba(233,238,255,.6)}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">
+      <div class="logo-badge">IS</div>
+      <a href="#top" aria-label="InstaSecure home">InstaSecure</a>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#threats">Threats</a>
+      <a href="#checkup">Security Checkup</a>
+      <a href="#tips">Tips</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <button class="btn primary" id="openScanBtn">Run Demo Scan</button>
+  </div>
+</header>
+
+<div class="container" id="top">
+  <div class="hero">
+    <div class="card hero-main">
+      <div class="kicker"><span class="dot"></span> Educational demo • not affiliated with Instagram</div>
+      <h1>Understand Instagram security — and lock down your account.</h1>
+      <p>
+        InstaSecure is a fictional site built to teach good security habits:
+        strong passwords, 2-factor authentication, phishing awareness, and privacy settings.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#checkup">Start Security Checkup</a>
+        <a class="btn" href="#tips">View Best Practices</a>
+      </div>
+      <div class="fineprint">
+        This prototype does <b>not</b> connect to Instagram or verify accounts. It only provides guidance.
+      </div>
+    </div>
+
+    <div class="card hero-side">
+      <div class="side-title">Quick Dashboard (Demo)</div>
+      <div class="stat">
+        <div>
+          <div style="font-weight:800;">Account Exposure</div>
+          <div class="tiny">Based on your answers</div>
+        </div>
+        <span class="pill" id="exposurePill">—</span>
+      </div>
+      <div class="stat">
+        <div>
+          <div style="font-weight:800;">2FA Status</div>
+          <div class="tiny">SMS / Auth app / Passkeys</div>
+        </div>
+        <span class="pill" id="twofaPill">Unknown</span>
+      </div>
+      <div class="stat">
+        <div>
+          <div style="font-weight:800;">Privacy Mode</div>
+          <div class="tiny">Public vs Private</div>
+        </div>
+        <span class="pill" id="privacyPill">Unknown</span>
+      </div>
+      <div class="tiny" style="margin-top:10px;">
+        Tip: Use an authenticator app (or passkeys if available) for stronger protection than SMS.
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="threats">
+      <div class="card panel">
+        <h2>Common threats targeting Instagram users</h2>
+        <p>These are the most common ways accounts get compromised (and how to avoid them):</p>
+        <div class="grid">
+          <div class="card tile">
+            <div class="tag bad"><i></i> Phishing</div>
+            <h3>Fake login pages</h3>
+            <p>Attackers mimic Instagram’s login screens to steal passwords. Always check the domain and use password managers.</p>
+          </div>
+          <div class="card tile">
+            <div class="tag warn"><i></i> Credential stuffing</div>
+            <h3>Reused passwords</h3>
+            <p>If you reuse passwords, a leak elsewhere can compromise your Instagram. Use unique passwords for every site.</p>
+          </div>
+          <div class="card tile">
+            <div class="tag warn"><i></i> SIM swap</div>
+            <h3>SMS 2FA risks</h3>
+            <p>SMS codes can be intercepted via SIM swapping. Prefer authenticator apps or passkeys where possible.</p>
+          </div>
+          <div class="card tile">
+            <div class="tag good"><i></i> Device security</div>
+            <h3>Stolen sessions</h3>
+            <p>Leaving accounts logged in on shared devices can lead to takeover. Log out of old devices and review sessions.</p>
+          </div>
+          <div class="card tile">
+            <div class="tag warn"><i></i> Malicious apps</div>
+            <h3>Sketchy “followers” tools</h3>
+            <p>Third-party apps promising likes/followers often steal tokens. Only use trusted apps and revoke unknown access.</p>
+          </div>
+          <div class="card tile">
+            <div class="tag good"><i></i> Social engineering</div>
+            <h3>Impersonation</h3>
+            <p>Scammers pose as support or friends. Verify via another channel before clicking links or sharing codes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkup">
+      <div class="split">
+        <div class="card panel">
+          <h2>Security Checkup (Demo Quiz)</h2>
+          <p>Answer a few questions to get a risk score and checklist.</p>
+
+          <div class="hr"></div>
+
+          <label style="font-weight:800;">1) Do you use a unique password for Instagram?</label><br/>
+          <div class="form-row" style="margin:8px 0 14px;">
+            <label><input type="radio" name="q1" value="yes"> Yes</label>
+            <label><input type="radio" name="q1" value="no"> No / not sure</label>
+          </div>
+
+          <label style="font-weight:800;">2) Is 2-factor authentication enabled?</label><br/>
+          <div class="form-row" style="margin:8px 0 14px;">
+            <label><input type="radio" name="q2" value="app"> Yes (authenticator/passkey)</label>
+            <label><input type="radio" name="q2" value="sms"> Yes (SMS)</label>
+            <label><input type="radio" name="q2" value="no"> No</label>
+          </div>
+
+          <label style="font-weight:800;">3) Is your account private?</label><br/>
+          <div class="form-row" style="margin:8px 0 14px;">
+            <label><input type="radio" name="q3" value="private"> Private</label>
+            <label><input type="radio" name="q3" value="public"> Public</label>
+          </div>
+
+          <label style="font-weight:800;">4) Have you clicked “Instagram warning” links in DMs/emails recently?</label><br/>
+          <div class="form-row" style="margin:8px 0 14px;">
+            <label><input type="radio" name="q4" value="no"> No</label>
+            <label><input type="radio" name="q4" value="yes"> Yes / maybe</label>
+          </div>
+
+          <button class="btn primary" id="calcBtn">Calculate My Demo Score</button>
+
+          <div class="results" id="resultsBox" role="status" aria-live="polite">
+            <div class="score">
+              <div>
+                <div style="font-weight:900;font-size:18px;">Demo Risk Score: <span id="scoreOut">0</span>/100</div>
+                <div class="tiny" id="labelOut">—</div>
+              </div>
+              <span class="pill" id="pillOut">—</span>
+            </div>
+            <div class="meter" aria-label="Risk meter"><div id="meterBar"></div></div>
+            <div class="hr"></div>
+            <div style="font-weight:900;">Suggested actions</div>
+            <ul id="actionsList"></ul>
+          </div>
+        </div>
+
+        <div class="card panel" id="tips">
+          <h2>Best practices checklist</h2>
+          <ul>
+            <li><b>Use a password manager</b> and create a long, unique password (12–16+ chars).</li>
+            <li><b>Enable 2FA</b> with an authenticator app or passkeys when available.</li>
+            <li><b>Review login activity</b> and log out of devices you don’t recognize.</li>
+            <li><b>Revoke unknown third-party apps</b> connected to your account.</li>
+            <li><b>Lock down privacy</b>: private profile, restricted DMs, limit mentions/tags.</li>
+            <li><b>Watch for phishing</b>: don’t trust “support” DMs or urgent email links.</li>
+          </ul>
+          <div class="hr"></div>
+          <div class="tiny">
+            Educational note: Real security checks are done inside Instagram settings — this site is a demo UI.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="card panel">
+        <h2>FAQ (Demo)</h2>
+        <div class="grid">
+          <div class="card tile">
+            <h3>Is this an official Instagram service?</h3>
+            <p>No. This is a fictional prototype for education and UI demo purposes only.</p>
+          </div>
+          <div class="card tile">
+            <h3>Can this scan my account?</h3>
+            <p>No. It does not connect to Instagram, request logins, or access accounts.</p>
+          </div>
+          <div class="card tile">
+            <h3>What should I do if I got hacked?</h3>
+            <p>Change your password immediately, enable 2FA, and use Instagram’s official account recovery steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <div>© <span id="year"></span> InstaSecure — Created by Husam</div>
+
+      <div class="tiny">Built for learning: security habits, phishing awareness, privacy settings.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="Demo Scan">
+  <div class="modal">
+    <header>
+      <div style="font-weight:900;">Demo Scan</div>
+      <button class="btn" id="closeModalBtn">Close</button>
+    </header>
+    <div class="body">
+      <div class="tiny">
+        This is a simulated scan. It does not access Instagram or any account data.
+      </div>
+      <div class="scanline" id="scanLog"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn primary" id="startScanBtn">Start Demo Scan</button>
+        <button class="btn" id="copyBtn">Copy Results</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = (sel) => document.querySelector(sel);
+
+  // Footer year
+  $("#year").textContent = new Date().getFullYear();
+
+  // Modal controls
+  const backdrop = $("#modalBackdrop");
+  $("#openScanBtn").addEventListener("click", () => { backdrop.style.display="grid"; writeScanIntro(); });
+  $("#closeModalBtn").addEventListener("click", () => { backdrop.style.display="none"; });
+  backdrop.addEventListener("click", (e) => { if(e.target === backdrop) backdrop.style.display="none"; });
+
+  function writeScanIntro(){
+    $("#scanLog").textContent =
+`[InstaSecure Demo] Ready.
+- This scan is simulated.
+- No login is required.
+- No data is collected.
+
+Click "Start Demo Scan" to see a fake security log.`;
+  }
+
+  // Fake scan
+  $("#startScanBtn").addEventListener("click", async () => {
+    const log = $("#scanLog");
+    log.textContent = "";
+    const lines = [
+      "Initializing modules: account-hygiene, phishing-heuristics, privacy-audit",
+      "Checking: password uniqueness (simulated)",
+      "Checking: 2FA status (simulated)",
+      "Checking: active sessions (simulated)",
+      "Checking: linked apps (simulated)",
+      "Checking: suspicious DM patterns (simulated)",
+      "Generating recommendations...",
+      "Scan complete ✓"
+    ];
+    for (const line of lines){
+      log.textContent += `> ${line}\n`;
+      await sleep(420);
+    }
+    log.textContent += "\nRecommended actions:\n";
+    log.textContent += "- Enable 2FA with authenticator/passkey\n";
+    log.textContent += "- Use a unique password + password manager\n";
+    log.textContent += "- Review login activity & revoke unknown apps\n";
+  });
+
+  function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+  // Copy
+  $("#copyBtn").addEventListener("click", async () => {
+    try{
+      await navigator.clipboard.writeText($("#scanLog").textContent);
+      $("#copyBtn").textContent = "Copied!";
+      setTimeout(()=> $("#copyBtn").textContent="Copy Results", 1200);
+    }catch(e){
+      alert("Copy failed in this browser. Select the text and copy manually.");
+    }
+  });
+
+  // Quiz scoring
+  $("#calcBtn").addEventListener("click", () => {
+    const q1 = (document.querySelector('input[name="q1"]:checked')||{}).value;
+    const q2 = (document.querySelector('input[name="q2"]:checked')||{}).value;
+    const q3 = (document.querySelector('input[name="q3"]:checked')||{}).value;
+    const q4 = (document.querySelector('input[name="q4"]:checked')||{}).value;
+
+    let score = 0;
+    const actions = [];
+
+    if(!q1 || !q2 || !q3 || !q4){
+      alert("Please answer all questions first.");
+      return;
+    }
+
+    // Password uniqueness
+    if(q1 === "no"){ score += 30; actions.push("Create a long, unique password for Instagram using a password manager."); }
+    else { score += 5; }
+
+    // 2FA
+    if(q2 === "no"){ score += 35; actions.push("Enable 2FA. Prefer an authenticator app or passkeys over SMS."); }
+    if(q2 === "sms"){ score += 20; actions.push("Consider switching from SMS to an authenticator app/passkeys for stronger protection."); }
+    if(q2 === "app"){ score += 5; }
+
+    // Privacy
+    if(q3 === "public"){ score += 15; actions.push("If appropriate, switch to a private account or limit mentions/tags/DMs."); }
+    else { score += 5; }
+
+    // Phishing behavior
+    if(q4 === "yes"){ score += 25; actions.push("Treat urgent links as suspicious. Verify the sender and avoid login links in DMs/emails."); }
+    else { score += 5; }
+
+    // Clamp to 0..100
+    score = Math.max(0, Math.min(100, score));
+
+    // Labels
+    let label = "Low risk (demo)";
+    let pill = "LOW";
+    let exposure = "Low";
+    if(score >= 70){ label = "High risk (demo)"; pill="HIGH"; exposure="High"; }
+    else if(score >= 40){ label = "Medium risk (demo)"; pill="MED"; exposure="Medium"; }
+
+    // Update UI
+    $("#resultsBox").style.display = "block";
+    $("#scoreOut").textContent = score;
+    $("#labelOut").textContent = label;
+    $("#pillOut").textContent = pill;
+    $("#meterBar").style.width = score + "%";
+
+    // Dashboard pills
+    $("#exposurePill").textContent = exposure;
+    $("#twofaPill").textContent = (q2 === "app" ? "Strong" : (q2 === "sms" ? "OK (SMS)" : "Off"));
+    $("#privacyPill").textContent = (q3 === "private" ? "Private" : "Public");
+
+    // Actions
+    const ul = $("#actionsList");
+    ul.innerHTML = "";
+    (actions.length ? actions : ["Keep monitoring login activity and review privacy settings regularly."]).forEach(a=>{
+      const li = document.createElement("li");
+      li.textContent = a;
+      ul.appendChild(li);
+    });
+
+    // Scroll to results
+    $("#resultsBox").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+</script>
+</body>
+</html>
